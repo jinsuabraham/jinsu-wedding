@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#0a0a0a;
+  display:flex;
+  justify-content:center;
+  padding:2.5rem 1rem 3rem;
+  font-family:'Cormorant Garamond',serif;
+}
+.card{
+  width:100%;
+  max-width:560px;
+  background:#0e1a10;
+  position:relative;
+  overflow:hidden;
+  border-radius:2px;
+  animation:rise 1.4s ease both;
+  box-shadow:0 0 80px #1a4a2244, 0 0 0 1px #b8902233;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Outer gold border */
+.card::before{
+  content:'';
+  position:absolute;
+  inset:8px;
+  border:1px solid #b8902240;
+  pointer-events:none;
+  z-index:30;
+}
+.card::after{
+  content:'';
+  position:absolute;
+  inset:13px;
+  border:0.5px solid #b8902218;
+  pointer-events:none;
+  z-index:30;
+}
+
+/* ── Corner ornaments ── */
+.corner{
+  position:absolute;
+  width:50px;
+  height:50px;
+  z-index:31;
+  pointer-events:none;
+}
+.corner svg{width:100%;height:100%;}
+.corner.tl{top:4px;left:4px;}
+.corner.tr{top:4px;right:4px;transform:scaleX(-1);}
+.corner.bl{bottom:4px;left:4px;transform:scaleY(-1);}
+.corner.br{bottom:4px;right:4px;transform:scale(-1);}
+
+/* ── Background pattern ── */
+.bg-pattern{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.07;
+  background-image:
+    radial-gradient(circle, #b89022 1px, transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ── Jewel accent strips ── */
+.jewel-top{
+  height:6px;
+  background:linear-gradient(90deg, #1a4a22, #2d7a3a, #b89022, #2d7a3a, #1a4a22);
+  position:relative;
+  z-index:5;
+}
+.jewel-bottom{
+  height:6px;
+  background:linear-gradient(90deg, #5c1020, #8b1a30, #b89022, #8b1a30, #5c1020);
+  position:relative;
+  z-index:5;
+}
+
+/* ── Left & right botanical side strips ── */
+.side-left, .side-right{
+  position:absolute;
+  top:0; bottom:0;
+  width:68px;
+  z-index:2;
+  pointer-events:none;
+  overflow:hidden;
+}
+.side-left{left:0;}
+.side-right{right:0;}
+
+/* ── Top banner ── */
+.banner{
+  background:linear-gradient(180deg,#0b1e0e 0%,#0e1a10 100%);
+  border-bottom:1px solid #b8902230;
+  padding:22px 80px 18px;
+  text-align:center;
+  position:relative;
+  z-index:5;
+}
+.banner-orn{
+  color:#b89022;
+  font-size:11px;
+  letter-spacing:12px;
+  margin-bottom:9px;
+  opacity:0.65;
+}
+.scripture{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13.5px;
+  color:#c9b99a;
+  line-height:1.75;
+  letter-spacing:0.03em;
+}
+.scripture-ref{
+  font-family:'Lato',sans-serif;
+  font-size:9.5px;
+  letter-spacing:0.28em;
+  color:#b89022;
+  margin-top:7px;
+  text-transform:uppercase;
+}
+
+/* ── Main content ── */
+.main{
+  padding:28px 72px 24px;
+  text-align:center;
+  position:relative;
+  z-index:5;
+}
+
+.family-pre{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.32em;
+  color:#b89022;
+  text-transform:uppercase;
+  margin-bottom:5px;
+  opacity:0.8;
+}
+.family-nm{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:#a89878;
+  line-height:1.55;
+  margin-bottom:14px;
+}
+
+/* Names */
+.groom-name{
+  font-family:'Cinzel',serif;
+  font-size:54px;
+  font-weight:700;
+  letter-spacing:0.2em;
+  line-height:1;
+  background:linear-gradient(165deg,#f0e0a0 0%,#b89022 40%,#e8d08a 70%,#8b6510 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:nameIn 1.6s ease 0.4s both;
+}
+.bride-name{
+  font-family:'Cinzel',serif;
+  font-size:54px;
+  font-weight:700;
+  letter-spacing:0.2em;
+  line-height:1;
+  background:linear-gradient(165deg,#f0e0a0 0%,#b89022 40%,#e8d08a 70%,#8b6510 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+@keyframes nameIn{
+  from{opacity:0;letter-spacing:0.4em;}
+  to{opacity:1;letter-spacing:0.2em;}
+}
+
+/* Divider */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:20px 0;
+}
+.div-line{
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right,transparent,#b89022,transparent);
+}
+.div-cross{
+  width:34px;height:34px;
+  border:1px solid #b89022;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#b89022;
+  font-size:15px;
+  flex-shrink:0;
+  background:#0e1a10;
+}
+.and-word{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  color:#b89022;
+  margin:2px 0 10px;
+}
+
+/* Request */
+.request-label{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.3em;
+  color:#b89022;
+  text-transform:uppercase;
+  margin-bottom:5px;
+  opacity:0.75;
+}
+.request-body{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:16.5px;
+  color:#c9b99a;
+  line-height:1.85;
+  letter-spacing:0.03em;
+  margin-bottom:22px;
+}
+
+/* Micro divider */
+.micro{
+  color:#b89022;
+  font-size:11px;
+  letter-spacing:10px;
+  opacity:0.5;
+  margin:2px 0 20px;
+}
+
+/* Date block */
+.date-block{
+  border:1px solid #b8902244;
+  border-radius:2px;
+  padding:16px 20px 14px;
+  margin-bottom:22px;
+  background:linear-gradient(135deg,#162a1a33,#1a0a0d22);
+  position:relative;
+}
+.date-block::before{
+  content:'';
+  position:absolute;
+  inset:4px;
+  border:0.5px solid #b8902218;
+  border-radius:1px;
+}
+.date-day{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.32em;
+  color:#b89022;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.date-main{
+  font-family:'Cinzel',serif;
+  font-size:27px;
+  font-weight:600;
+  color:#e8d08a;
+  letter-spacing:0.1em;
+}
+.date-year{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  color:#b89022;
+  font-weight:300;
+  letter-spacing:0.22em;
+  margin-top:4px;
+}
+
+/* Venue cards */
+.venue-section{margin-bottom:16px;}
+.venue-lbl{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.3em;
+  color:#b89022;
+  text-transform:uppercase;
+  margin-bottom:7px;
+  opacity:0.75;
+}
+.venue-card{
+  display:block;
+  text-decoration:none;
+  background:linear-gradient(135deg,#12221488,#1c0a1088);
+  border:1px solid #b8902233;
+  border-radius:2px;
+  padding:14px 18px 12px 20px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.3s,background 0.3s;
+}
+.venue-card:hover{
+  border-color:#b89022aa;
+  background:linear-gradient(135deg,#1a301c99,#280e1899);
+}
+/* left accent — emerald for ceremony, burgundy for reception */
+.venue-card.ceremony::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:3px;
+  background:linear-gradient(to bottom,#2d7a3a,#1a4a22);
+}
+.venue-card.reception::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:3px;
+  background:linear-gradient(to bottom,#8b1a30,#5c1020);
+}
+.venue-name-text{
+  font-family:'Playfair Display',serif;
+  font-size:16.5px;
+  font-weight:700;
+  color:#e8d08a;
+  line-height:1.3;
+  margin-bottom:3px;
+}
+.venue-place-text{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  color:#9a8868;
+  margin-bottom:8px;
+}
+.map-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:'Lato',sans-serif;
+  font-size:8.5px;
+  letter-spacing:0.18em;
+  color:#b89022;
+  text-transform:uppercase;
+  border:0.5px solid #b8902255;
+  border-radius:20px;
+  padding:3px 10px;
+  transition:background 0.2s;
+}
+.venue-card:hover .map-badge{
+  background:#b8902222;
+}
+
+/* Personal message */
+.msg-block{
+  margin:4px 0 22px;
+  padding:18px 22px 16px;
+  background:linear-gradient(135deg,#0e1e1099,#14080c88);
+  border:1px solid #b8902228;
+  border-radius:2px;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+}
+/* emerald top strip */
+.msg-block::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,#1a4a22,#b89022,#5c1020);
+}
+.quote-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:55px;
+  color:#b8902222;
+  line-height:0.5;
+  position:absolute;
+  top:16px;left:14px;
+  font-style:italic;
+}
+.msg-text{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14.5px;
+  color:#c9b99a;
+  line-height:1.9;
+  letter-spacing:0.02em;
+  padding-left:12px;
+  position:relative;
+  z-index:2;
+}
+.msg-sig{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.22em;
+  color:#b89022;
+  text-transform:uppercase;
+  margin-top:10px;
+  padding-left:12px;
+  opacity:0.8;
+}
+
+/* Footer */
+.footer{
+  background:linear-gradient(180deg,#0b150d 0%,#0a0f0b 100%);
+  border-top:1px solid #b8902230;
+  padding:18px 40px 22px;
+  text-align:center;
+  position:relative;
+  z-index:5;
+}
+.footer-lbl{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.3em;
+  color:#b89022;
+  text-transform:uppercase;
+  margin-bottom:8px;
+  opacity:0.65;
+}
+.brother-name{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:21px;
+  color:#e8d08a;
+  letter-spacing:0.08em;
+}
+.brother-tag{
+  font-family:'Lato',sans-serif;
+  font-size:9px;
+  letter-spacing:0.2em;
+  color:#7a6848;
+  text-transform:uppercase;
+  margin-top:3px;
+}
+.footer-orn{
+  color:#b89022;
+  font-size:11px;
+  letter-spacing:10px;
+  margin-top:14px;
+  opacity:0.45;
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Background dot pattern -->
+  <div class="bg-pattern"></div>
+
+  <!-- Corner ornaments -->
+  <div class="corner tl">
+    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 22 M4 4 L22 4" stroke="#b89022" stroke-width="1.5" opacity="0.7"/>
+      <path d="M4 4 L18 18" stroke="#b89022" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="4" cy="4" r="2.5" fill="#b89022" opacity="0.8"/>
+      <circle cx="22" cy="4" r="1.2" fill="#b89022" opacity="0.4"/>
+      <circle cx="4" cy="22" r="1.2" fill="#b89022" opacity="0.4"/>
+      <circle cx="13" cy="4" r="0.8" fill="#b89022" opacity="0.3"/>
+      <circle cx="4" cy="13" r="0.8" fill="#b89022" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="corner tr">
+    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 22 M4 4 L22 4" stroke="#b89022" stroke-width="1.5" opacity="0.7"/>
+      <path d="M4 4 L18 18" stroke="#b89022" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="4" cy="4" r="2.5" fill="#b89022" opacity="0.8"/>
+      <circle cx="22" cy="4" r="1.2" fill="#b89022" opacity="0.4"/>
+      <circle cx="4" cy="22" r="1.2" fill="#b89022" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="corner bl">
+    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 22 M4 4 L22 4" stroke="#b89022" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="4" cy="4" r="2.5" fill="#b89022" opacity="0.8"/>
+      <circle cx="22" cy="4" r="1.2" fill="#b89022" opacity="0.4"/>
+      <circle cx="4" cy="22" r="1.2" fill="#b89022" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="corner br">
+    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4 L4 22 M4 4 L22 4" stroke="#b89022" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="4" cy="4" r="2.5" fill="#b89022" opacity="0.8"/>
+      <circle cx="22" cy="4" r="1.2" fill="#b89022" opacity="0.4"/>
+      <circle cx="4" cy="22" r="1.2" fill="#b89022" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- Left botanical strip -->
+  <svg class="side-left" viewBox="0 0 68 900" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="20" cy="120" rx="42" ry="15" fill="#1e3a22" transform="rotate(-50 20 120)" opacity="0.9"/>
+    <ellipse cx="10" cy="200" rx="48" ry="14" fill="#162d1a" transform="rotate(-40 10 200)" opacity="0.85"/>
+    <ellipse cx="25" cy="320" rx="44" ry="15" fill="#1a3320" transform="rotate(-55 25 320)" opacity="0.8"/>
+    <ellipse cx="8"  cy="440" rx="46" ry="14" fill="#1e3a22" transform="rotate(-35 8 440)"  opacity="0.85"/>
+    <ellipse cx="22" cy="560" rx="42" ry="15" fill="#162d1a" transform="rotate(-48 22 560)" opacity="0.8"/>
+    <ellipse cx="10" cy="680" rx="45" ry="14" fill="#1a3320" transform="rotate(-42 10 680)" opacity="0.85"/>
+    <ellipse cx="20" cy="800" rx="43" ry="15" fill="#1e3a22" transform="rotate(-52 20 800)" opacity="0.8"/>
+    <!-- Vine stem -->
+    <path d="M34 0 Q10 150 34 300 Q58 450 34 600 Q10 750 34 900" stroke="#2d5234" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <!-- Rose at mid -->
+    <circle cx="34" cy="370" r="20" fill="#4a1a22" opacity="0.85"/>
+    <circle cx="34" cy="370" r="13" fill="#5e2030" opacity="0.9"/>
+    <ellipse cx="26" cy="362" rx="11" ry="7" fill="#6b2538" transform="rotate(-20 26 362)" opacity="0.9"/>
+    <ellipse cx="42" cy="364" rx="10" ry="7" fill="#7a2a40" transform="rotate(15 42 364)" opacity="0.9"/>
+    <ellipse cx="33" cy="383" rx="11" ry="6" fill="#6b2538" opacity="0.85"/>
+    <circle cx="34" cy="370" r="6" fill="#8b1a30" opacity="0.8"/>
+    <!-- Gold dots -->
+    <circle cx="20" cy="160" r="1.5" fill="#b89022" opacity="0.5"/>
+    <circle cx="30" cy="260" r="1.2" fill="#b89022" opacity="0.4"/>
+    <circle cx="15" cy="480" r="1.5" fill="#b89022" opacity="0.5"/>
+    <circle cx="28" cy="620" r="1.2" fill="#b89022" opacity="0.4"/>
+    <circle cx="18" cy="740" r="1.5" fill="#b89022" opacity="0.45"/>
+  </svg>
+
+  <!-- Right botanical strip -->
+  <svg class="side-right" viewBox="0 0 68 900" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="48" cy="150" rx="42" ry="15" fill="#1e3a22" transform="rotate(50 48 150)" opacity="0.9"/>
+    <ellipse cx="58" cy="270" rx="48" ry="14" fill="#162d1a" transform="rotate(40 58 270)" opacity="0.85"/>
+    <ellipse cx="44" cy="390" rx="44" ry="15" fill="#1a3320" transform="rotate(55 44 390)" opacity="0.8"/>
+    <ellipse cx="60" cy="510" rx="46" ry="14" fill="#1e3a22" transform="rotate(35 60 510)" opacity="0.85"/>
+    <ellipse cx="46" cy="640" rx="42" ry="15" fill="#162d1a" transform="rotate(48 46 640)" opacity="0.8"/>
+    <ellipse cx="58" cy="770" rx="45" ry="14" fill="#1a3320" transform="rotate(42 58 770)" opacity="0.85"/>
+    <path d="M34 0 Q58 150 34 300 Q10 450 34 600 Q58 750 34 900" stroke="#2d5234" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <!-- Rose -->
+    <circle cx="34" cy="480" r="20" fill="#4a1a22" opacity="0.85"/>
+    <circle cx="34" cy="480" r="13" fill="#5e2030" opacity="0.9"/>
+    <ellipse cx="26" cy="472" rx="11" ry="7" fill="#6b2538" transform="rotate(-20 26 472)" opacity="0.9"/>
+    <ellipse cx="42" cy="474" rx="10" ry="7" fill="#7a2a40" transform="rotate(15 42 474)" opacity="0.9"/>
+    <ellipse cx="33" cy="493" rx="11" ry="6" fill="#6b2538" opacity="0.85"/>
+    <circle cx="34" cy="480" r="6" fill="#8b1a30" opacity="0.8"/>
+    <circle cx="50" cy="210" r="1.5" fill="#b89022" opacity="0.5"/>
+    <circle cx="40" cy="340" r="1.2" fill="#b89022" opacity="0.4"/>
+    <circle cx="55" cy="570" r="1.5" fill="#b89022" opacity="0.5"/>
+    <circle cx="42" cy="700" r="1.2" fill="#b89022" opacity="0.4"/>
+  </svg>
+
+  <!-- Top jewel strip -->
+  <div class="jewel-top"></div>
+
+  <!-- Scripture banner -->
+  <div class="banner">
+    <div class="banner-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <div class="scripture">"I hold you in my heart, for we have shared God's blessings."</div>
+    <div class="scripture-ref">Philippians 1 : 7</div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="family-pre" style="margin-top:4px;">Son of</div>
+    <div class="family-nm">Mrs. Susan Abraham &amp; Mr. Gigi Abraham</div>
+
+    <div class="groom-name">JINSU</div>
+
+    <div class="divider">
+      <div class="div-line"></div>
+      <div class="div-cross">✝</div>
+      <div class="div-line"></div>
+    </div>
+
+    <div class="and-word">and</div>
+
+    <div class="bride-name">BENCY</div>
+    <div class="family-nm" style="margin-top:10px;margin-bottom:2px;">Mrs. Sosamma Sabu &amp; Mr. Sabu Oommen</div>
+    <div class="family-pre" style="margin-bottom:0;">Daughter of</div>
+
+    <div style="margin-top:22px;">
+      <div class="request-label">Together with their families</div>
+      <div class="request-body">Joyfully request the honour of your presence<br>at their wedding celebration</div>
+    </div>
+
+    <div class="micro">✦ ✦ ✦</div>
+
+    <!-- Date -->
+    <div class="date-block">
+      <div class="date-day">Monday</div>
+      <div class="date-main">May 11<sup style="font-size:15px;vertical-align:super;">th</sup></div>
+      <div class="date-year">— 2026 —</div>
+    </div>
+
+    <!-- Ceremony -->
+    <div class="venue-section">
+      <div class="venue-lbl">Holy Matrimony</div>
+      <a class="venue-card ceremony" href="https://maps.app.goo.gl/eULogQAuvQJjpphv7" target="_blank">
+        <div class="venue-name-text">St. Osio's Orthodox Syrian Church</div>
+        <div class="venue-place-text">Naranganam, Kozhencherry</div>
+        <span class="map-badge">📍 &nbsp;View on Google Maps</span>
+      </a>
+    </div>
+
+    <!-- Reception -->
+    <div class="venue-section">
+      <div class="venue-lbl">Reception to Follow</div>
+      <a class="venue-card reception" href="https://maps.app.goo.gl/KMdTwt97tJiRn9mg7" target="_blank">
+        <div class="venue-name-text">St. Mary's Auditorium</div>
+        <div class="venue-place-text">Naranganam, Kozhencherry</div>
+        <span class="map-badge">📍 &nbsp;View on Google Maps</span>
+      </a>
+    </div>
+
+    <!-- Personal message -->
+    <div class="msg-block">
+      <div class="quote-big">"</div>
+      <div class="msg-text">
+        Your presence would mean the world to us as we begin this beautiful journey together. We look forward to celebrating this joyful milestone surrounded by the warmth of family and the blessings of dear friends like you.
+      </div>
+      <div class="msg-sig">— Jinsu</div>
+    </div>
+
+  </div>
+
+  <!-- Bottom jewel strip -->
+  <div class="jewel-bottom"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-lbl">With love &amp; blessings from</div>
+    <div class="brother-name">Jibin Abraham</div>
+    <div class="brother-tag">Brother of the Groom</div>
+    <div class="footer-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+
+</div>
+</body>
+</html>
