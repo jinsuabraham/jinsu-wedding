@@ -18,13 +18,13 @@ html{scroll-behavior:smooth}
   --burg:       #6e1830;
   --burg-lt:    #8b2040;
   --wine:       #3d0c18;
-  --gold:       #c9991e;
-  --gold2:      #e8bf60;
-  --gold3:      #f5dfa0;
-  --gold-dk:    #8a6510;
-  --cream:      #fff5e8;
-  --cream2:     #f0d8b0;
-  --cream3:     #c8a870;
+  --gold:       #d4a830;
+  --gold2:      #f0cc70;
+  --gold3:      #f8e8b8;
+  --gold-dk:    #c8a050;
+  --cream:      #fff8f0;
+  --cream2:     #f8e8c8;
+  --cream3:     #e8c898;
   --maroon:     #5a0f1e;
   --rose:       #c06070;
 }
@@ -42,10 +42,10 @@ body{
 body::before{
   content:'';position:fixed;inset:0;
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%,   rgba(110,24,48,0.9)  0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 0%   50%,  rgba(80,12,28,0.6)   0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 50%,  rgba(80,12,28,0.6)   0%, transparent 60%),
-    radial-gradient(ellipse 80% 50% at 50% 100%,  rgba(40,8,16,0.95)   0%, transparent 70%);
+    radial-gradient(ellipse 80% 60% at 50% 0%,   rgba(110,24,48,0.6)  0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0%   50%,  rgba(80,12,28,0.35)  0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 50%,  rgba(80,12,28,0.35)  0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 100%,  rgba(40,8,16,0.7)    0%, transparent 70%);
   pointer-events:none;z-index:0;
 }
 
@@ -261,15 +261,15 @@ body::after{
 .eyebrow{
   font-family:'Cinzel',serif;font-size:10px;
   letter-spacing:.6em;text-transform:uppercase;
-  color:var(--gold2);opacity:.85;
+  color:var(--gold2);
 }
 .verse-italic{
-  font-style:italic;color:var(--cream3);line-height:1.85;
+  font-style:italic;color:var(--cream2);line-height:1.85;
   font-size:clamp(15px,2.4vw,19px);max-width:420px;
 }
 .verse-ref{
   font-family:'Cinzel',serif;font-size:10px;
-  letter-spacing:.3em;color:var(--gold-dk);
+  letter-spacing:.3em;color:var(--gold2);
   margin-top:9px;display:block;
 }
 
@@ -314,18 +314,18 @@ body::after{
 .fam-lbl{
   font-family:'Cinzel',serif;font-size:9px;
   letter-spacing:.42em;text-transform:uppercase;
-  color:var(--gold2);margin-bottom:8px;opacity:.8;
+  color:var(--gold2);margin-bottom:8px;
 }
-.fam-nm{font-size:15px;color:var(--cream3);line-height:1.8}
+.fam-nm{font-size:15px;color:var(--cream2);line-height:1.8}
 
 /* ══ INVITE ══ */
 .inv-lbl{
   font-family:'Cinzel',serif;font-size:9.5px;
   letter-spacing:.42em;text-transform:uppercase;
-  color:var(--gold2);display:block;margin-bottom:12px;opacity:.8;
+  color:var(--gold2);display:block;margin-bottom:12px;
 }
 .inv-body{
-  font-style:italic;color:var(--cream3);line-height:1.8;
+  font-style:italic;color:var(--cream2);line-height:1.8;
   font-size:clamp(16px,2.5vw,20px);
 }
 
@@ -358,11 +358,11 @@ body::after{
 
 .date-row{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
 .date-col{text-align:center}
-.d-sep{width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--gold-dk),transparent);opacity:.6}
+.d-sep{width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--gold2),transparent);opacity:.8}
 .d-day{
   font-family:'Cinzel',serif;font-size:10px;
   letter-spacing:.5em;text-transform:uppercase;
-  color:var(--gold2);margin-bottom:6px;opacity:.8;
+  color:var(--gold2);margin-bottom:6px;
 }
 .d-num{
   font-family:'Cinzel',serif;font-weight:600;
@@ -378,10 +378,10 @@ body::after{
 }
 .d-year{
   font-family:'Cinzel',serif;font-size:11px;
-  letter-spacing:.55em;color:var(--cream3);
-  margin-top:4px;display:block;opacity:.7;
+  letter-spacing:.55em;color:var(--cream2);
+  margin-top:4px;display:block;
 }
-.d-cross svg{opacity:.55}
+.d-cross svg{opacity:.8}
 
 /* ══ VENUE CARDS ══ */
 .venue-wrap{
@@ -405,31 +405,31 @@ body::after{
   display:inline-block;font-family:'Cinzel',serif;font-size:8px;
   letter-spacing:.42em;text-transform:uppercase;
   color:var(--gold2);
-  border:1px solid rgba(201,153,30,.4);
-  padding:4px 12px;margin-bottom:16px;opacity:.9;
+  border:1px solid rgba(201,153,30,.6);
+  padding:4px 12px;margin-bottom:16px;
 }
 .vc-name{
   font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;
   color:var(--cream);line-height:1.45;margin-bottom:8px;
 }
-.vc-addr{font-size:13.5px;color:var(--cream3);line-height:1.65;margin-bottom:16px}
+.vc-addr{font-size:13.5px;color:var(--cream2);line-height:1.65;margin-bottom:16px}
 .vc-link{
   font-family:'Cinzel',serif;font-size:8.5px;
   letter-spacing:.28em;text-transform:uppercase;
-  color:var(--gold-dk);text-decoration:none;
-  border-bottom:1px solid rgba(201,153,30,.35);padding-bottom:2px;
+  color:var(--gold2);text-decoration:none;
+  border-bottom:1px solid rgba(201,153,30,.55);padding-bottom:2px;
   transition:color .2s,border-color .2s;
 }
-.vc-link:hover{color:var(--gold2);border-color:var(--gold2)}
+.vc-link:hover{color:var(--gold3);border-color:var(--gold2)}
 
 /* ══ NOTE ══ */
 .note-q{
   font-family:'Cormorant Garamond',serif;font-size:90px;
   color:var(--burg-lt);line-height:.4;display:block;
-  margin-bottom:16px;opacity:.5;
+  margin-bottom:16px;opacity:.7;
 }
 .note-txt{
-  font-style:italic;color:var(--cream3);line-height:1.9;
+  font-style:italic;color:var(--cream2);line-height:1.9;
   font-size:clamp(15px,2.3vw,18.5px);max-width:480px;margin-bottom:18px;
 }
 .note-sig{
@@ -440,15 +440,15 @@ body::after{
 /* ══ FOOTER ══ */
 .ft-lbl{
   font-family:'Cinzel',serif;font-size:9px;letter-spacing:.42em;text-transform:uppercase;
-  color:var(--gold-dk);margin-bottom:10px;
+  color:var(--gold2);margin-bottom:10px;
 }
 .ft-nm{
   font-family:'Cormorant Garamond',serif;font-size:23px;
   color:var(--cream);margin-bottom:4px;
 }
 .ft-role{
-  font-family:'Jost',sans-serif;font-weight:200;font-size:11px;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--cream3);opacity:.7;
+  font-family:'Jost',sans-serif;font-weight:300;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--cream2);
 }
 
 /* ══ SCROLL HINT ══ */
@@ -458,10 +458,10 @@ body::after{
   animation:fadeUp 1s 4s ease both, fadeOut .6s 10s ease forwards;
 }
 .sh-txt{
-  font-family:'Jost',sans-serif;font-weight:200;font-size:9px;
-  letter-spacing:.5em;text-transform:uppercase;color:var(--gold-dk);
+  font-family:'Jost',sans-serif;font-weight:300;font-size:9px;
+  letter-spacing:.5em;text-transform:uppercase;color:var(--gold2);
 }
-.sh-line{width:1px;height:28px;background:var(--gold-dk);animation:shline 1.6s ease-in-out infinite}
+.sh-line{width:1px;height:28px;background:var(--gold2);animation:shline 1.6s ease-in-out infinite}
 @keyframes shline{
   0%  {transform:scaleY(0);transform-origin:top}
   50% {transform:scaleY(1);transform-origin:top}
